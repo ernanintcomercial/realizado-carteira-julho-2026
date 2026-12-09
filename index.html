@@ -83,10 +83,10 @@
     <section class="card wallet-overview" aria-labelledby="walletOverviewTitle">
       <h2 id="walletOverviewTitle">Carteira por período</h2>
       <div class="wallet-periods">
-        <div class="wallet-period"><label>Carteira até novembro</label><b id="kWalletJanOctober">R$ 1.706.726</b><small>Carteira em aberto</small></div>
-        <div class="wallet-period"><label>Dezembro</label><b id="kWalletScheduled">R$ 636.495</b><small>Carteira programada</small></div>
-        <div class="wallet-period"><label>Janeiro</label><b id="kWalletScheduledDecember">R$ 1.305.381</b><small>Carteira programada</small></div>
-        <div class="wallet-period"><label>Carteira total</label><b class="blue" id="kWalletTotal">R$ 3.341.085</b></div>
+        <div class="wallet-period"><label>Carteira até dezembro</label><b id="kWalletJanOctober">R$ 2.224.484</b><small>Carteira em aberto</small></div>
+        <div class="wallet-period"><label>Janeiro</label><b id="kWalletScheduled">R$ 1.593.051</b><small>Carteira programada</small></div>
+        <div class="wallet-period"><label>Fevereiro</label><b id="kWalletScheduledDecember">R$ 1.616.931</b><small>Carteira programada</small></div>
+        <div class="wallet-period"><label>Carteira total</label><b class="blue" id="kWalletTotal">R$ 5.364.819</b></div>
       </div>
     </section>
     <section class="card pace" aria-label="Régua de progresso do período">
@@ -251,7 +251,7 @@ function render(){
   renderD1();
   rows=filteredRows();const meta=sum(rows,'meta'),cutMeta=metaUntilCutoff(),real=sum(rows,'realizado'),wallet=sum(rows,'carteira'),gap=meta-real,pct=percent(real,meta),cutPct=percent(real,cutMeta);
   const faturamento=sum(filteredFaturamento(),'faturado');
-  $('kMeta').textContent=money(meta);$('kReal').textContent=money(real);$('kFaturamento').textContent=money(faturamento);$('kWallet').textContent=money(wallet);$('kWalletTotal').textContent=money(3341085);
+  $('kMeta').textContent=money(meta);$('kReal').textContent=money(real);$('kFaturamento').textContent=money(faturamento);$('kWallet').textContent=money(wallet);$('kWalletTotal').textContent=money(5364819);
   $('kCutMeta').textContent=money(cutMeta);$('kCutPct').textContent=cutMeta?cutPct.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';$('kFullPct').textContent=meta?pct.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%':'—';
   $('kGap').textContent=money(Math.abs(gap));$('kGap').className=gap<=0?'green':'red';$('kGapNote').textContent=gap<=0?'potencial acima da meta':'ainda necessário';
   $('kMetaNote').textContent=period.label;$('kRealNote').textContent='corte '+data.cortes.realizado;$('kWalletNote').textContent=period.label+' · posição '+data.cortes.carteira;
